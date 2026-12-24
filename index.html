@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SleepFirst helps students plan revision while protecting their sleep.">
+  <title>SleepFirst — Study smarter. Sleep better.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="SleepFirst home"><span class="brand-icon">☾</span><span>sleep<span class="brand-accent">first</span></span></a>
+    <p class="side-label">WORKSPACE</p>
+    <nav class="nav">
+      <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-view="schedule"><span>▤</span> My schedule</button>
+      <button class="nav-link" data-view="subjects"><span>▧</span> My subjects</button>
+      <button class="nav-link" data-view="planner"><span>☷</span> Revision planner</button>
+      <button class="nav-link" data-view="sleep"><span>☾</span> Sleep settings</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sleep-tip"><span>✦ A little reminder</span><p>Your rest is part of your success. Take care of yourself.</p></div>
+      <p class="copyright">SleepFirst · Student edition</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+      <div><p class="eyebrow" id="todayLabel">YOUR STUDY SPACE</p><h1 id="pageTitle">Good day ☀️</h1></div>
+      <div class="top-actions"><span class="today-pill" id="datePill"></span><div class="avatar">S</div></div>
+    </header>
+
+    <section class="view active" id="dashboardView">
+      <div class="welcome-card">
+        <div><p class="eyebrow light">A HEALTHIER WAY TO STUDY</p><h2>Make room for<br><em>what matters.</em></h2><p>Plan your revision around your life — not the other way around.</p><button class="button button-light" data-go="planner">Build my timetable <span>→</span></button></div>
+        <div class="moon-art" aria-hidden="true">☾<span>✦</span><i>·</i></div>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">YOUR OVERVIEW</p><h2>Today at a glance</h2></div><button class="text-button" data-go="schedule">Manage schedule →</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple">▤</span><p>Classes this week</p><strong id="classCount">0</strong><small>Scheduled commitments</small></article>
+        <article class="stat-card"><span class="stat-icon peach">◷</span><p>Revision sessions</p><strong id="sessionCount">0</strong><small>In your current plan</small></article>
+        <article class="stat-card"><span class="stat-icon blue">☾</span><p>Sleep target</p><strong id="sleepTarget">8h</strong><small>Protected each night</small></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><p>Completed</p><strong id="completedCount">0</strong><small>Sessions checked off</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR NEXT STEPS</p><h3>Upcoming revision</h3></div><button class="small-link" data-go="planner">View planner</button></div><div id="upcomingList" class="empty-state">No revision sessions yet. Generate your first timetable!</div></article>
+        <article class="panel sleep-panel"><div class="panel-heading"><div><p class="eyebrow">REST IS PRODUCTIVE</p><h3>Your sleep window</h3></div><span class="moon-small">☾</span></div><div class="sleep-window"><strong id="sleepWindow">23:00 – 07:00</strong><span id="sleepHours">8 hours protected</span></div><p class="muted">SleepFirst keeps revision sessions outside your chosen sleep window.</p><button class="button button-outline" data-go="sleep">Adjust sleep settings</button></article>
+      </div>
+    </section>
+
+    <section class="view" id="scheduleView">
+      <div class="section-heading"><div><p class="eyebrow">YOUR FIXED COMMITMENTS</p><h2>My weekly schedule</h2><p class="muted">Add classes, work, commuting or anything that takes up your time.</p></div></div>
+      <div class="two-column">
+        <form class="panel form-panel" id="classForm">
+          <h3>Add a commitment</h3>
+          <label>Activity name<input name="title" placeholder="e.g. Computer Science lecture" required maxlength="60"></label>
+          <label>Day<select name="day" required><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label>
+          <div class="form-row"><label>Start time<input name="start" type="time" value="08:00" required></label><label>End time<input name="end" type="time" value="10:00" required></label></div>
+          <button class="button button-primary" type="submit">＋ Add to schedule</button>
+        </form>
+        <article class="panel"><div class="panel-heading"><h3>My commitments</h3><span class="count-badge" id="commitmentCount">0</span></div><div id="classList" class="item-list empty-state">No commitments added yet.</div></article>
+      </div>
+    </section>
+
+    <section class="view" id="subjectsView">
+      <div class="section-heading"><div><p class="eyebrow">WHAT YOU NEED TO LEARN</p><h2>My subjects</h2><p class="muted">Add your subjects and tell SleepFirst what needs your attention.</p></div></div>
+      <div class="two-column">
+        <form class="panel form-panel" id="subjectForm">
+          <h3>Add a subject</h3>
+          <label>Subject name<input name="name" placeholder="e.g. Mathematics" required maxlength="50"></label>
+          <label>Exam date<input name="exam" type="date" required></label>
+          <label>Difficulty<select name="difficulty"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Difficult</option></select></label>
+          <label>Revision hours needed<input name="hours" type="number" min="1" max="30" value="3" required></label>
+          <button class="button button-primary" type="submit">＋ Add subject</button>
+        </form>
+        <article class="panel"><div class="panel-heading"><h3>Your subjects</h3><span class="count-badge" id="subjectCount">0</span></div><div id="subjectList" class="item-list empty-state">No subjects added yet.</div></article>
+      </div>
+    </section>
+
+    <section class="view" id="sleepView">
+      <div class="section-heading"><div><p class="eyebrow">PROTECT YOUR REST</p><h2>Sleep settings</h2><p class="muted">Choose the sleep window that works for your routine.</p></div></div>
+      <form class="panel settings-panel" id="sleepForm">
+        <div class="sleep-illustration">☾</div>
+        <div class="settings-copy"><h3>Your sleep schedule</h3><p class="muted">SleepFirst will reserve this time and avoid placing revision sessions inside it.</p>
+          <div class="form-row"><label>Bedtime<input type="time" name="bedtime" value="23:00" required></label><label>Wake-up time<input type="time" name="wake" value="07:00" required></label></div>
+          <p class="sleep-summary" id="sleepSummary">That's 8 hours of protected sleep.</p>
+          <button class="button button-primary" type="submit">Save sleep settings</button>
+        </div>
+      </form>
+      <p class="notice">SleepFirst is a planning tool, not medical advice. Choose a sleep duration appropriate for your age and needs.</p>
+    </section>
+
+    <section class="view" id="plannerView">
+      <div class="section-heading planner-heading"><div><p class="eyebrow">YOUR PERSONAL STUDY PLAN</p><h2>Revision planner</h2><p class="muted">Let SleepFirst find room for revision without taking over your nights.</p></div><button class="button button-primary" id="generateButton">✦ Generate my timetable</button></div>
+      <div class="planner-note"><span>☾</span><div><strong>Sleep-first promise</strong><p>Your sleep window and fixed commitments are protected. If there isn't enough time, SleepFirst will tell you.</p></div></div>
+      <div id="plannerWarnings"></div>
+      <div class="panel"><div class="panel-heading"><h3>Weekly revision sessions</h3><span class="muted" id="planMeta">Generate a plan to get started</span></div><div id="planList" class="plan-grid empty-state">Your timetable will appear here after you generate it.</div></div>
+    </section>
+
+    <footer class="footer">Made with care · SleepFirst <span>Study smarter. Sleep better. ☾</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
